@@ -974,7 +974,7 @@ func noticePreview(_ args: [String]) -> Never {
         ("long-name", CueContent(state: .inputFree, title: "Testing Visual Studio Code - Insiders", subtitle: "Offscreen", app: textEdit)),
         ("recording", CueContent(state: .inputFree, title: "Recording TextEdit", subtitle: "", app: textEdit, recordingSince: started)),
         ("hands-off", CueContent(state: .handsOff, title: "Driving TextEdit", subtitle: "Hands off", app: textEdit)),
-        ("done", CueContent(state: .inputFree, title: "Offscreen is done", subtitle: "Done")),
+        ("done", CueContent(state: .inputFree, title: "Offscreen", subtitle: "Done")),
     ]
     let desktops: [(String, CGColor, CGColor)] = [
         ("light", CGColor(srgbRed: 0.93, green: 0.92, blue: 0.9, alpha: 1), CGColor(srgbRed: 0.80, green: 0.85, blue: 0.93, alpha: 1)),
