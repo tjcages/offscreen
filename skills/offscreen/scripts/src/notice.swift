@@ -1078,7 +1078,7 @@ private struct Corner {
             if out { labels = swap.from }
             motion = (1, [label, label, (1, 0, 1)])
         }
-        // The screen's own rounded corner clips the pill, as the display's corner does on the Mac (two equal arcs drawn over each other leave a hairline of desktop).
+        // The screen's rounded corner is the display's. Only the desktop is clipped to it; the shape is drawn square over it (below).
         guard let context = CueArt.canvas(size, scale: scale), let body = CueArt.pill(width: w, outer: 0, scale: scale),
               let icon = CueArt.icon(labels, scale: scale), let text = CueArt.text(labels, scale: scale) else { return nil }
         context.setFillColor(CGColor(gray: 0, alpha: 1))
@@ -1091,7 +1091,11 @@ private struct Corner {
         }
         let shape = motion?.shape ?? 1
         let pill = CGRect(x: bezel, y: bezel, width: w + CueArt.fillet, height: CueArt.height + CueArt.fillet)
+        // The shape goes over the screen's clip, not inside it: its square corner covers the clip's soft edge,
+        // which would otherwise leave a grey hairline of desktop where the screen's arc meets the black.
+        context.restoreGState()
         part(body, in: pill, opacity: 1, blur: 0, scale: shape, context)
+        context.saveGState()
         let still = (opacity: 1.0, blur: 0.0, scale: 1.0)
         let parts = motion?.parts ?? [still, still, still]
         // A label is drawn at its own size from its frame's left, as the window's labels are (contentsGravity left).
